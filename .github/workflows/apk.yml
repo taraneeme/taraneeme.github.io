@@ -1,0 +1,30 @@
+name: Build Android app
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Android project
+        env:
+          APP_KEYSTORE: ${{ secrets.APP_KEYSTORE }}
+        run: |
+          export VERSION=$(tr -d ' \r\n' < VERSION) SRC=$PWD/site
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          bash tools/android_project.sh
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - run: gradle :app:assembleRelease --no-daemon --stacktrace
+        working-directory: /tmp/app
+      - run: bash tools/package.sh
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "v$VERSION" --yes --cleanup-tag || true
+          gh release create "v$VERSION" out/* --title "ترانيم ومدائح $VERSION" --notes-file tools/notes.md --latest
