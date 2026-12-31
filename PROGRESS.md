@@ -28,4 +28,7 @@ Separate from the older Hymns app (arhymns); same structure. Site: https://taran
 - Separated (their titles were plain text in Word): اسمع يا خاطي اسمع، اسمعوا يا شعب المسيح، إن أنسى حبك يا صهيون، ما لم تباركني ربي، مهما ضعفي امتلكني
 
 ## Status
-- 1.0 prepared; not yet tried on a real phone
+- 1.0 released 2026-12-31: website live, release v1.0 has Taraneem-1.0.apk + Taraneem-PC-1.0.zip
+- Not yet tried on a real phone (swipe index, install, rotation)
+- The key secret was saved in GitHub as APP_KEYTORE (missing S); apk.yml accepts both names
+- Known: with + the hymn gets wider than the phone screen and scrolls sideways; the floating buttons cover two letters on the home page (they can be dragged)
